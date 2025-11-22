@@ -19,6 +19,30 @@ class Creature:
         return f"{self.name} (HP: {self.hp})"
 
 
+class FireCreature(Creature):
+    def __init__(self, name, hp, attack_power, fire_level=0):
+        super().__init__(name, hp, attack_power)
+        self.fire_level = fire_level  # 0–100
+
+    def emit_fire(self, new_fire_level):
+        print(f"{self.name} increases fire from {self.fire_level} to {new_fire_level}.")
+        self.fire_level = max(0, min(100, new_fire_level))
+
+    def attack(self, target):
+        if not self.is_alive():
+            print(f"{self.name} cannot attack because it is defeated.")
+            return
+
+        fire_damage = int(self.attack_power * (self.fire_level / 100))
+        total_damage = self.attack_power + fire_damage
+
+        print(f"{self.name} attacks {target.name} with fire level {self.fire_level}!")
+        print(f"Base damage: {self.attack_power}, Fire damage: {fire_damage}")
+        print(f"Total damage: {total_damage}")
+
+        target.hp = max(0, target.hp - total_damage)
+
+
 if __name__ == "__main__":
     print("=== Creature Class Tests ===\n")
 
@@ -67,5 +91,12 @@ if __name__ == "__main__":
     goblin.attack(slime)
     print(f"Slime should be at HP 0 → Actual: {slime.hp}")
     print()
+    print("\n=== FireCreature Test ===")
+    phoenix = FireCreature("Phoenix", 80, 12, 50)
+    ogre = Creature("Ogre", 60, 8)
+
+    phoenix.emit_fire(80)
+    phoenix.attack(ogre)
+    print(ogre)
 
     print("=== Tests Completed ===")
