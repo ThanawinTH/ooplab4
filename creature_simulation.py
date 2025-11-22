@@ -19,26 +19,6 @@ class Creature:
         return f"{self.name} (HP: {self.hp})"
 
 
-class FlyingCreature(Creature):
-    def __init__(self, name, hp, attack_power, altitude=0):
-        super().__init__(name, hp, attack_power)
-        self.altitude = altitude
-
-    def fly_to(self, new_altitude):
-        print(f"{self.name} flies from altitude {self.altitude} to {new_altitude}.")
-        self.altitude = new_altitude
-
-    def attack(self, target):
-        if not self.is_alive():
-            print(f"{self.name} cannot attack because it is defeated.")
-            return
-
-        print(f"{self.name} swoops from altitude {self.altitude}!")
-        print(
-            f"{self.name} attacks {target.name} from above for {self.attack_power} damage!")
-        target.hp = max(0, target.hp - self.attack_power)
-
-
 if __name__ == "__main__":
     print("=== Creature Class Tests ===\n")
 
